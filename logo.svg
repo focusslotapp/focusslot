@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- FocusSlot: a clock face (the timetable) with one highlighted segment (the slot you're in). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <!-- clock ring -->
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="44"/>
+  <!-- the slot: 12 to 4 o'clock -->
+  <path d="M256 108 A148 148 0 0 1 384.2 330" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round"/>
+  <!-- centre dot -->
+  <circle cx="256" cy="256" r="38" fill="#ffffff"/>
+</svg>

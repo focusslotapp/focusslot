@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusSlot: keep only your current subject open</title>
+    <meta name="description" content="FocusSlot follows your study timetable and blocks the apps, files and websites that have nothing to do with the subject. Free for Windows." />
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="logo.svg" alt="" /> FocusSlot</a>
+        <nav><a href="#install">Install</a><a href="privacy.html">Privacy</a></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Physics time means only Physics.</h1>
+      <p class="lead">Plan your study slots once. During each slot, FocusSlot blocks the apps, files and websites that have nothing to do with the subject.</p>
+      <div class="row">
+        <a class="btn" data-link="download">Download for Windows</a>
+        <span class="small">Free. Windows 10 and 11, 64-bit.</span>
+      </div>
+      <img class="shot" src="img/today.png" width="1280" height="800" alt="FocusSlot's Today screen during a Physics slot, with a countdown and today's plan" />
+
+      <h2>What it does</h2>
+      <div class="facts">
+        <div><h3>Follows your timetable</h3><p>Slots start and end by themselves, even without internet.</p></div>
+        <div><h3>Knows your subjects</h3><p>Common subjects come with study websites and keywords. Change them as you like.</p></div>
+        <div><h3>Covers the whole laptop</h3><p>Websites, apps and documents, in Chrome, Edge and Brave, including private windows.</p></div>
+        <div><h3>Never locks you out</h3><p>Windows' own tools always work, and an emergency stop opens everything at once.</p></div>
+        <div><h3>Keeps your activity private</h3><p>What was blocked and what you opened stays on your laptop.</p></div>
+      </div>
+
+      <h2 id="install">Install</h2>
+      <ol class="steps">
+        <li>
+          Download and open <b>FocusSlot-Setup.exe</b>. FocusSlot is new, so Windows may say "Windows protected your PC".
+          If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.
+        </li>
+        <li>Sign in with your email. There's no password: we email you a code.</li>
+        <li>Add the browser extension to each browser you use, then follow the Setup screen in the app.</li>
+      </ol>
+      <div class="row">
+        <a class="btn second" data-link="chrome">Extension for Chrome and Brave</a>
+        <a class="btn second" data-link="edge">Extension for Edge</a>
+      </div>
+
+      <h2>Help</h2>
+      <p>Write to <a href="mailto:focusslot.app@gmail.com">focusslot.app@gmail.com</a>. To remove FocusSlot, uninstall it from Windows Settings → Apps, and remove the extension from your browser.</p>
+    </main>
+    <footer><div class="wrap">FocusSlot · <a href="privacy.html">Privacy policy</a> · <a href="mailto:focusslot.app@gmail.com">focusslot.app@gmail.com</a></div></footer>
+    <script src="config.js"></script>
+    <script>
+      for (const a of document.querySelectorAll('[data-link]')) {
+        const url = (window.FOCUSSLOT_LINKS || {})[a.dataset.link];
+        if (url) a.href = url;
+        else { a.setAttribute('aria-disabled', 'true'); a.textContent += ' (coming soon)'; }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+:root { --bg: #0f172a; --panel: #131c33; --line: #24304d; --text: #e6eaf4; --muted: #9aa7c2; --accent: #818cf8; --btn: #6366f1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+nav a { margin-left: 20px; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--text); }
+h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.1; letter-spacing: -0.02em; margin: 48px 0 16px; max-width: 15ch; }
+h2 { font-size: 26px; margin: 56px 0 12px; }
+.lead { font-size: 20px; color: var(--muted); max-width: 56ch; margin: 0 0 28px; }
+.btn { display: inline-block; background: var(--btn); color: #fff; padding: 13px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.btn.second { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.small { font-size: 15px; color: var(--muted); }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; margin-top: 40px; }
+.steps { padding-left: 22px; } .steps li { margin: 10px 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 32px; }
+.facts h3 { margin: 0 0 4px; font-size: 18px; } .facts p { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+.doc { max-width: 760px; } .doc h1 { font-size: 38px; max-width: none; margin-bottom: 4px; } .doc h2 { font-size: 22px; margin-top: 36px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; } th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.scroll { overflow-x: auto; }
