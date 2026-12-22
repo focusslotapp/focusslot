@@ -15,6 +15,12 @@ h2 { font-size: 26px; margin: 56px 0 12px; }
 .btn.second { background: transparent; border: 1px solid var(--line); color: var(--text); }
 .btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.row[hidden], .send[hidden] { display: none; }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+.send { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.send h2 { margin: 0 0 4px; font-size: 22px; }
+.send p { margin: 0 0 16px; }
+.send p:last-child { margin: 14px 0 0; }
 .small { font-size: 15px; color: var(--muted); }
 .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; margin-top: 40px; }
 .steps { padding-left: 22px; } .steps li { margin: 10px 0; }

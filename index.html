@@ -18,10 +18,21 @@
     <main class="wrap">
       <h1>Physics time means only Physics.</h1>
       <p class="lead">Plan your study slots once. During each slot, FocusSlot blocks the apps, files and websites that have nothing to do with the subject.</p>
-      <div class="row">
+      <div class="row" id="get">
         <a class="btn" data-link="download">Download for Windows</a>
         <span class="small">Free. Windows 10 and 11, 64-bit.</span>
       </div>
+      <!-- On a phone, instead of the download: the student sends the link to themselves. Nothing passes through us. -->
+      <section class="send" id="send" aria-labelledby="send-title" hidden>
+        <h2 id="send-title">Send the link to my laptop</h2>
+        <p class="small">FocusSlot is free and runs on Windows laptops. Send yourself the link, then open it there.</p>
+        <div class="row">
+          <a class="btn" id="send-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn second" id="send-email">Email</a>
+          <button class="btn second" id="send-copy" type="button">Copy link</button>
+        </div>
+        <p class="small" id="send-hint" role="status">In WhatsApp, search for your own name and choose “Message yourself”.</p>
+      </section>
       <img class="shot" src="img/today.png" width="1280" height="800" alt="FocusSlot's Today screen during a Physics slot, with a countdown and today's plan" />
 
       <h2>What it does</h2>
@@ -57,6 +68,27 @@
         const url = (window.FOCUSSLOT_LINKS || {})[a.dataset.link];
         if (url) a.href = url;
         else { a.setAttribute('aria-disabled', 'true'); a.textContent += ' (coming soon)'; }
+      }
+
+      // Phones and tablets can't run FocusSlot: offer to send the link instead. An iPad calls itself a Mac, so check for touch.
+      const ua = navigator.userAgent;
+      const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (phone) {
+        const page = new URL('./', location.href).href;
+        const text = `FocusSlot, to open on my Windows laptop: ${page}`;
+        const $ = (id) => document.getElementById(id);
+        $('send-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        $('send-email').href = `mailto:?subject=${encodeURIComponent('FocusSlot for my laptop')}&body=${encodeURIComponent(text)}`;
+        $('send-copy').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(page);
+            $('send-hint').textContent = 'Copied. Paste it anywhere you can open on your laptop.';
+          } catch {
+            $('send-hint').textContent = `Type this on your laptop: ${page}`;
+          }
+        });
+        $('get').hidden = true;
+        $('send').hidden = false;
       }
     </script>
   </body>
