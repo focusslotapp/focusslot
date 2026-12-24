@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>A parent's permission · FocusSlot</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><div class="wrap"><a class="brand" href="index.html"><img src="logo.svg" alt="" /> FocusSlot</a><nav><a href="privacy.html">Privacy</a></nav></div></header>
+    <main class="wrap doc">
+      <section id="loading"><h1>One moment…</h1></section>
+
+      <section id="problem" hidden>
+        <h1>This link can't be opened</h1>
+        <p id="problem-text"></p>
+        <p class="small">Need help? Write to <a href="mailto:focusslot.app@gmail.com">focusslot.app@gmail.com</a>.</p>
+      </section>
+
+      <section id="pending" hidden>
+        <h1>May your child use FocusSlot?</h1>
+        <p>The student with the email <b class="student"></b> says they are under 18 and that you are their parent or guardian. We need your permission to keep their account.</p>
+
+        <h2>What FocusSlot is</h2>
+        <p>A free study app for Windows laptops. The student plans study times, and during them FocusSlot blocks the apps and websites that don't fit the subject. They can always stop it in an emergency.</p>
+
+        <h2>What we keep, and why</h2>
+        <ul>
+          <li><b>Their email address,</b> to sign them in, and sign-in records (time and IP address) to keep the account secure.</li>
+          <li><b>Their study setup:</b> timetable, subjects, allowed and blocked lists, settings. It comes back on a new laptop or after a reinstall.</li>
+          <li><b>Your email address, your name and your answer,</b> as a record of your permission.</li>
+        </ul>
+        <p><b>We don't receive the websites they visit, what was blocked or the documents they open.</b> That stays on their laptop. No ads, and nothing is sold. More in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+
+        <h2>Your rights</h2>
+        <p>You can withdraw your permission at any time with the link in our email: the account and everything stored with it is then deleted. You can also write to <a href="mailto:focusslot.app@gmail.com">focusslot.app@gmail.com</a> to see or correct the data or to complain, and you can complain to the Data Protection Board of India.</p>
+
+        <form id="agree-form" class="send consent">
+          <h2>Your answer</h2>
+          <label class="line">Your full name
+            <input id="name" type="text" autocomplete="name" maxlength="80" required />
+          </label>
+          <label class="tick"><input id="is-parent" type="checkbox" required /> <span>I am this student's parent or legal guardian, I am 18 or older, and I agree that FocusSlot keeps the data described above.</span></label>
+          <label class="tick"><input id="wants-reports" type="checkbox" /> <span>Optional: tell me when the free weekly study summary is ready. It will show study time, never the websites visited, and I'll be asked again before it starts.</span></label>
+          <div class="row">
+            <button class="btn" type="submit">Yes, I agree</button>
+            <button class="btn second" type="button" data-delete>No, delete the account</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="agreed" hidden>
+        <h1>Thank you, permission given</h1>
+        <p><b class="student"></b> can use FocusSlot with an account. Agreed by <b id="agreed-name"></b> on <span id="agreed-date"></span>.</p>
+        <p>There's nothing else to do. Keep our email: its link always brings you back here.</p>
+        <h2>Changed your mind?</h2>
+        <p>If you withdraw your permission, we delete the account and everything stored with it.</p>
+        <button class="btn second" type="button" data-delete>Withdraw and delete the account</button>
+      </section>
+
+      <section id="confirm" class="send" hidden>
+        <h2>Delete this account?</h2>
+        <p>The FocusSlot account of <b class="student"></b> and everything stored in it will be deleted now. This can't be undone.</p>
+        <div class="row">
+          <button class="btn" type="button" id="delete-yes">Yes, delete it</button>
+          <button class="btn second" type="button" id="delete-no">Go back</button>
+        </div>
+      </section>
+
+      <section id="deleted" hidden>
+        <h1>The account is deleted</h1>
+        <p>We've deleted the account and everything stored with it, including your email address and name. You won't hear from us again about it.</p>
+        <p class="small">FocusSlot may still be on the student's laptop. They can uninstall it like any other app.</p>
+      </section>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </main>
+    <footer><div class="wrap">FocusSlot · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div></footer>
+    <script>
+      const API = 'https://iidxqlonamfnxhkyycmf.supabase.co/functions/v1/parent-consent';
+      // Change together with NOTICE in supabase/functions/parent-consent/index.ts whenever the text above changes.
+      const NOTICE = '2026-12-22';
+      const $ = (id) => document.getElementById(id);
+      const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+      let current = 'loading';
+
+      function show(id) {
+        for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id;
+        $('error').hidden = true;
+        if (id !== 'confirm') current = id;
+        window.scrollTo(0, 0);
+      }
+
+      async function call(action, extra) {
+        let res;
+        try {
+          res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, action, ...extra }) });
+        } catch {
+          throw new Error("Can't reach FocusSlot. Check your internet connection and try again.");
+        }
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(body.error || 'Something went wrong. Try again in a moment.'), { code: body.code });
+        return body;
+      }
+
+      function render(d) {
+        for (const el of document.querySelectorAll('.student')) if (d.student) el.textContent = d.student;
+        if (d.status === 'agreed') {
+          $('agreed-name').textContent = d.parentName;
+          $('agreed-date').textContent = new Date(d.agreedAt).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        show(d.status);
+      }
+
+      function problem(err) {
+        $('problem-text').textContent = err.message;
+        show('problem');
+      }
+
+      /** Runs one request with the buttons off, so nothing is sent twice. */
+      async function send(action, extra) {
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach((b) => (b.disabled = true));
+        $('error').hidden = true;
+        try {
+          render(await call(action, extra));
+        } catch (err) {
+          if (err.code === 'gone' || err.code === 'bad_link') problem(err);
+          else {
+            $('error').textContent = err.message;
+            $('error').hidden = false;
+          }
+        } finally {
+          buttons.forEach((b) => (b.disabled = false));
+        }
+      }
+
+      $('agree-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        void send('agree', { name: $('name').value, isParent: $('is-parent').checked, wantsReports: $('wants-reports').checked, notice: NOTICE });
+      });
+      for (const b of document.querySelectorAll('[data-delete]')) b.addEventListener('click', () => show('confirm'));
+      $('delete-no').addEventListener('click', () => show(current));
+      $('delete-yes').addEventListener('click', () => void send('delete'));
+
+      call('view').then(render, problem);
+    </script>
+  </body>
+</html>
