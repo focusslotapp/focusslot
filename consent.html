@@ -29,10 +29,11 @@
 
         <h2>What we keep, and why</h2>
         <ul>
-          <li><b>Their email address,</b> to sign them in, and sign-in records (time and IP address) to keep the account secure.</li>
+          <li><b>Their email address, username and password,</b> to sign them in. The password is stored scrambled, so nobody can read it, including us. We also keep sign-in records (time and IP address) to keep the account secure.</li>
           <li><b>Their study setup:</b> timetable, subjects, allowed and blocked lists, settings. It comes back on a new laptop or after a reinstall.</li>
           <li><b>Your email address, your name and your answer,</b> as a record of your permission.</li>
         </ul>
+        <p><b>We email you if FocusSlot no longer starts by itself</b> when the laptop is turned on, because study times are then only protected once the student opens it. At most one such email a day.</p>
         <p><b>We don't receive the websites they visit, what was blocked or the documents they open.</b> That stays on their laptop. No ads, and nothing is sold. More in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
 
         <h2>Your rights</h2>
@@ -43,7 +44,7 @@
           <label class="line">Your full name
             <input id="name" type="text" autocomplete="name" maxlength="80" required />
           </label>
-          <label class="tick"><input id="is-parent" type="checkbox" required /> <span>I am this student's parent or legal guardian, I am 18 or older, and I agree that FocusSlot keeps the data described above.</span></label>
+          <label class="tick"><input id="is-parent" type="checkbox" required /> <span>I am this student's parent or legal guardian, I am 18 or older, and I agree that FocusSlot keeps the data and sends me the emails described above.</span></label>
           <label class="tick"><input id="wants-reports" type="checkbox" /> <span>Optional: tell me when the free weekly study summary is ready. It will show study time, never the websites visited, and I'll be asked again before it starts.</span></label>
           <div class="row">
             <button class="btn" type="submit">Yes, I agree</button>
@@ -81,8 +82,8 @@
     <footer><div class="wrap">FocusSlot · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div></footer>
     <script>
       const API = 'https://iidxqlonamfnxhkyycmf.supabase.co/functions/v1/parent-consent';
-      // Change together with NOTICE in supabase/functions/parent-consent/index.ts whenever the text above changes.
-      const NOTICE = '2026-12-22';
+      // Change together with NOTICES in supabase/functions/parent-consent/index.ts whenever the text above changes.
+      const NOTICE = '2026-12-24';
       const $ = (id) => document.getElementById(id);
       const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
       let current = 'loading';

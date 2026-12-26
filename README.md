@@ -32,7 +32,7 @@
 ## Install
 
 1. [Download **FocusSlot-Setup.exe**](https://github.com/focusslotapp/focusslot/releases/latest/download/FocusSlot-Setup.exe) and open it. FocusSlot is new, so Windows may say "Windows protected your PC": choose **More info**, then **Run anyway**.
-2. Sign in with your email. There's no password: we email you a code.
+2. Create your account with a username, email and password. We email you a code to confirm the address.
 3. Add the browser extension to each browser you use, then follow the Setup screen in the app.
 
 To remove FocusSlot, uninstall it from Windows Settings → Apps, and remove the extension from your browser.
