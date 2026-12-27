@@ -33,7 +33,6 @@
           <li><b>Their study setup:</b> timetable, subjects, allowed and blocked lists, settings. It comes back on a new laptop or after a reinstall.</li>
           <li><b>Your email address, your name and your answer,</b> as a record of your permission.</li>
         </ul>
-        <p><b>We email you if FocusSlot no longer starts by itself</b> when the laptop is turned on, because study times are then only protected once the student opens it. At most one such email a day.</p>
         <p><b>We don't receive the websites they visit, what was blocked or the documents they open.</b> That stays on their laptop. No ads, and nothing is sold. More in the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
 
         <h2>Your rights</h2>
@@ -44,8 +43,7 @@
           <label class="line">Your full name
             <input id="name" type="text" autocomplete="name" maxlength="80" required />
           </label>
-          <label class="tick"><input id="is-parent" type="checkbox" required /> <span>I am this student's parent or legal guardian, I am 18 or older, and I agree that FocusSlot keeps the data and sends me the emails described above.</span></label>
-          <label class="tick"><input id="wants-reports" type="checkbox" /> <span>Optional: tell me when the free weekly study summary is ready. It will show study time, never the websites visited, and I'll be asked again before it starts.</span></label>
+          <label class="tick"><input id="is-parent" type="checkbox" required /> <span>I am this student's parent or legal guardian, I am 18 or older, and I agree that FocusSlot keeps the data described above.</span></label>
           <div class="row">
             <button class="btn" type="submit">Yes, I agree</button>
             <button class="btn second" type="button" data-delete>No, delete the account</button>
@@ -83,7 +81,7 @@
     <script>
       const API = 'https://iidxqlonamfnxhkyycmf.supabase.co/functions/v1/parent-consent';
       // Change together with NOTICES in supabase/functions/parent-consent/index.ts whenever the text above changes.
-      const NOTICE = '2026-12-24';
+      const NOTICE = '2026-12-27';
       const $ = (id) => document.getElementById(id);
       const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
       let current = 'loading';
@@ -141,7 +139,7 @@
 
       $('agree-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        void send('agree', { name: $('name').value, isParent: $('is-parent').checked, wantsReports: $('wants-reports').checked, notice: NOTICE });
+        void send('agree', { name: $('name').value, isParent: $('is-parent').checked, notice: NOTICE });
       });
       for (const b of document.querySelectorAll('[data-delete]')) b.addEventListener('click', () => show('confirm'));
       $('delete-no').addEventListener('click', () => show(current));
